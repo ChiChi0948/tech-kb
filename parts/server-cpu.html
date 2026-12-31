@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>伺服器 CPU · 科技供應鏈知識庫</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* 本頁專用：GPU 與 CPU 接力示意（命名前綴 scpu-） */
+.scpu-relay{margin:16px 0 8px;display:flex;flex-direction:column;gap:8px}
+.scpu-step{display:flex;gap:12px;align-items:baseline;width:calc(100% - 40px);background:var(--card);
+  border:1px solid var(--line);border-left:4px solid var(--company);border-radius:9px;padding:9px 14px;font-size:.94rem}
+.scpu-step.cpu{margin-left:40px;border-left-color:var(--part)}
+.scpu-who{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.76rem;font-weight:700;white-space:nowrap;
+  padding:2px 8px;border-radius:5px;background:rgba(182,132,58,.13);color:#7a5320}
+.scpu-step.cpu .scpu-who{background:rgba(58,143,134,.13);color:#255f59}
+.scpu-cap{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--faint);margin-bottom:14px}
+.scpu-wide{overflow-x:auto;width:0;min-width:100%}
+@media(max-width:640px){.scpu-step{width:calc(100% - 16px)}.scpu-step.cpu{margin-left:16px}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html">供應鏈<span class="mk">·</span>知識庫</a>
+<span class="crumb"><a href="../index.html">首頁</a> / <a href="../index.html#parts">零件</a> / 伺服器 CPU</span>
+<nav class="top"><a href="../index.html#cycles">週期</a><a href="../index.html#companies">公司</a><a href="../index.html#parts">零件</a><a href="../reference/glossary.html">術語表</a></nav>
+</div></header>
+<div class="wrap"><div class="layout">
+
+<aside class="toc"><div class="tl">本頁目錄</div>
+<a href="#what">這是什麼</a>
+<a href="#vs-gpu">和 GPU 差在哪</a>
+<a href="#places">在 AI 產業鏈的三個位置</a>
+<a href="#task">一次 Agent 任務，CPU 做了什麼</a>
+<a href="#why-more">為什麼 Agent 讓 CPU 變多</a>
+<a href="#who">誰在做：x86 與 Arm</a>
+<a href="#chain">一顆 CPU 牽動哪些供應鏈</a>
+<a href="#faq">常見誤解</a>
+<a href="#recent">近況更新 12.31</a>
+<a href="#timeline">更新時間軸</a>
+</aside>
+
+<article>
+<span class="tag-type part">零件 / 模組</span>
+<h1>伺服器 CPU <span style="font-family:ui-sans-serif,system-ui,sans-serif;font-size:1rem;color:var(--faint);font-weight:400">Server CPU</span></h1>
+<p class="lede">AI 資料中心裡負責「做事」的晶片。GPU 負責想，CPU 負責把想好的事做完：查資料、跑程式、存檔案、安排下一步。AI 從聊天走向 Agent（會自己動手做事的 AI）之後，它從配角變成缺貨的主角。</p>
+
+<div style="margin-top:28px;font-size:.82rem;letter-spacing:.08em;font-weight:700;padding:6px 12px;border-left:4px solid var(--done);background:rgba(0,0,0,.03);color:var(--ink-soft)">基本知識 · 長期有效</div>
+
+<h2 id="what">這是什麼</h2>
+<p>CPU（中央處理器）是電腦的總管。你打開檔案、連上網站、按下儲存，背後都是它在指揮。<b>伺服器 CPU</b> 是裝在資料中心機器裡的版本，要同時服務很多人、全年無休，所以核心比一般電腦多，也能接更多記憶體和網路設備。</p>
+<p>「核心」可以想成 CPU 裡的工作人員，人越多，同時能處理的事越多。例如<a href="../companies/nvidia.html">輝達</a>的 Vera CPU 一顆就有 88 個核心。常聽到的 Intel Xeon、AMD EPYC，也都是伺服器 CPU 的產品名。</p>
+
+<h2 id="vs-gpu">和 GPU 差在哪</h2>
+<p>用餐廳來想：GPU 像幾千個只負責切菜的廚師，同一個動作一起做，快得驚人。CPU 像什麼都會的店長，接單、叫貨、對帳、處理突發狀況。沒有廚師，菜出不來；沒有店長，廚師只能站著等。（這裡說的 GPU，也包括 Google TPU 這類專門跑 AI 的晶片。）</p>
+<div class="scpu-wide">
+<table class="deftable">
+<tr><td></td><td><b>GPU（廚師）</b></td><td><b>CPU（店長）</b></td></tr>
+<tr><td>擅長</td><td>同一個動作，同時做幾千次</td><td>每一步都不一樣的事，一步接一步</td></tr>
+<tr><td>在 AI 裡負責</td><td><b>想</b>：跑模型，產生文字與圖片</td><td><b>做</b>：查資料、跑程式、存檔、安排順序</td></tr>
+<tr><td>缺了會怎樣</td><td>模型跑不動</td><td>GPU 沒事可做，Agent 卡在半路</td></tr>
+</table>
+</div>
+
+<h2 id="places">在 AI 產業鏈的三個位置</h2>
+<p>雲端大廠和 AI 公司買的 CPU，用在三個地方。這個分法來自 AMD 執行長蘇姿丰 2026 年 5 月的法說，三塊的成長力道差很多。</p>
+<table class="deftable">
+<tr><td>① GPU 的管家<br>Host CPU／Head node</td><td>和 GPU 裝在同一台 <a href="../cycles/ai-server.html">AI 伺服器</a>裡。負責開機、把資料從硬碟和網路搬到 GPU 面前、告訴 GPU 下一步算什麼。GPU 很貴，管家的任務就是不讓它閒著。</td></tr>
+<tr><td>② Agent 的手腳<br>Agentic CPU</td><td>不和 GPU 綁在一起，獨立成台、甚至獨立成櫃。每個 Agent 要做事，就在這裡開一個隔離的小房間（沙箱），在裡面跑程式、開瀏覽器、查資料庫。輝達就推出一櫃裝 256 顆 Vera CPU 的機櫃。<b>這是新增的需求，也是三塊裡推動成長最多的一塊。</b></td></tr>
+<tr><td>③ 企業的老本行<br>通用伺服器</td><td>網站、資料庫、公司內部系統，本來就靠 CPU 跑，成長比較溫和。Agent 查資料時，也會用到這些系統。</td></tr>
+</table>
+<p class="note" style="border-left-color:var(--done)"><b>怎麼讀一則 CPU 新聞：</b>先問它講的是哪個位置。① 跟著 GPU 伺服器出貨走，② 跟著 Agent 的使用量走，③ 跟著企業換機走。三者的客戶和節奏都不同，混在一起看容易誤判。</p>
+
+<h2 id="task">一次 Agent 任務，CPU 做了什麼</h2>
+<p>假設你對 Agent 說：「整理上個月的客訴，找出前三大原因，做成簡報寄給主管。」它會在 GPU 和 CPU 之間來回接力：</p>
+<div class="scpu-relay">
+<div class="scpu-step gpu"><span class="scpu-who">GPU 想</span><span>讀懂要求，決定先去撈客服紀錄</span></div>
+<div class="scpu-step cpu"><span class="scpu-who">CPU 做</span><span>登入客服系統，撈出上個月的紀錄</span></div>
+<div class="scpu-step gpu"><span class="scpu-who">GPU 想</span><span>讀內容，把客訴分類</span></div>
+<div class="scpu-step cpu"><span class="scpu-who">CPU 做</span><span>跑程式統計次數、畫圖表</span></div>
+<div class="scpu-step gpu"><span class="scpu-who">GPU 想</span><span>寫結論，檢查有沒有漏掉</span></div>
+<div class="scpu-step cpu"><span class="scpu-who">CPU 做</span><span>產生簡報檔、寄信、留下操作紀錄</span></div>
+</div>
+<div class="scpu-cap">示意圖。實際步驟依使用的工具與系統而不同。</div>
+<p><b>CPU 占多少時間？</b>各家量出來差很多，因為量的工作不一樣：</p>
+<table class="deftable">
+<tr><td>喬治亞理工與 Intel 論文<br>2025.11</td><td>五種 Agent 工作裡，CPU 跑工具的時間最高占總時間 90.6%。共同作者有 Intel 員工，要留意立場。</td></tr>
+<tr><td>大型本國投顧<br>2026.11</td><td>代理 AI 的運算工作裡，CPU 占 40–50%。</td></tr>
+<tr><td>SemiAnalysis<br>2026.12 搶先版</td><td>寫程式的 Agent，機器執行的時間占 19%（AMD EPYC）到 30%（Intel Xeon）。</td></tr>
+</table>
+<p>三個數字口徑不同，不能直接比大小，但方向一致：CPU 已經不是可以忽略的零頭。</p>
+
+<h2 id="why-more">為什麼 Agent 讓 CPU 變多</h2>
+<ul>
+<li><b>多了「做」的步驟。</b>聊天機器人回答一次就結束。Agent 是想一步、做一步，反覆很多輪，每一輪都要用到 CPU。</li>
+<li><b>每個任務都要自己的房間。</b>讓 AI 自己跑程式有風險，所以要替每個任務開一個沙箱，出錯也不會弄壞外面的系統。假如同時有一萬個任務，就要開一萬個房間。</li>
+<li><b>GPU 太貴，不能讓它等。</b>CPU 慢了，後面的 GPU 就空轉。多配一些 CPU，通常比讓 GPU 閒著划算。</li>
+</ul>
+<p>結果反映在配比上。AMD 說過去大約是 1 顆 CPU 配 4 到 8 顆 GPU，現在往 1 比 1 靠近。TrendForce 看各大廠的機櫃規劃，也是從 1:8 走向 1:2，甚至 1:1。</p>
+
+<h2 id="who">誰在做：x86 與 Arm 兩派</h2>
+<p>指令集可以想成 CPU 聽得懂的語言，軟體要用同一種語言寫，才能直接在上面跑。伺服器 CPU 主要分兩派：</p>
+<table class="deftable">
+<tr><td>x86</td><td>歷史最久，企業軟體幾乎都支援。主要供應商只有兩家：<b>Intel</b>（Xeon，自己設計，主要在自家工廠生產）與 <b>AMD</b>（EPYC，自己設計，交給<a href="../companies/tsmc.html">台積電</a>生產）。</td></tr>
+<tr><td>Arm</td><td>授權制。<b>Arm</b> 公司授權指令集與設計圖，客戶可以自己改，省電、能量身訂做。<a href="../companies/nvidia.html">輝達</a>的 Grace 與 Vera，還有雲端大廠自研的 AWS Graviton、Google Axion、Microsoft Cobalt 都是這一派。Arm 自己也開始賣 CPU。</td></tr>
+</table>
+<p class="note" style="border-left-color:var(--cycle)"><b>為什麼要分清楚：</b>兩派卡住的地方不同。Intel 靠自家工廠，產能不夠就賣不了更多。AMD 與 Arm 陣營大多靠台積電，要和 GPU 搶同一家的先進製程。</p>
+
+<h2 id="chain">一顆 CPU 牽動哪些供應鏈</h2>
+<table class="deftable">
+<tr><td>製造</td><td><a href="../companies/tsmc.html">台積電</a>（AMD 與 Arm 陣營）、Intel 自家工廠。AMD 第六代 EPYC「Venice」用台積電 2 奈米。</td></tr>
+<tr><td>封裝</td><td><a href="abf.html">ABF 載板</a>是必需品，台廠有<b>欣興</b>、<b>南電</b>、<b>景碩</b>。新一代的輝達 Vera 與 AMD Venice 也開始用 <a href="cowos.html">CoWoS</a>，等於和 GPU 搶同一批封裝產能。</td></tr>
+<tr><td>測試</td><td><a href="probe-card.html">探針卡</a>：<a href="../companies/mpi.html">旺矽</a>；<a href="test-socket.html">測試座</a>：<a href="../companies/winway.html">穎崴</a>。兩家都有 AMD 伺服器 CPU 的訂單。</td></tr>
+<tr><td>記憶體</td><td>CPU 旁邊一定要有<a href="dram-nand.html">主記憶體</a>。x86 多用 DDR5，輝達用 LPDDR5X。記憶體缺，CPU 伺服器也出不了貨。</td></tr>
+<tr><td>插槽與散熱</td><td><b>嘉澤</b>（CPU 插槽）、<b>健策</b>（均熱片與扣件）、<b>雙鴻</b>（散熱）</td></tr>
+<tr><td>管理晶片</td><td><b>信驊</b>（BMC，伺服器的遠端遙控器，本身不是 CPU）</td></tr>
+<tr><td>組裝</td><td><b>緯穎</b>、<b>廣達</b>、<b>英業達</b>、<b>鴻海</b></td></tr>
+<tr><td>買家</td><td>雲端大廠、AI 模型公司、一般企業。例：OpenAI 2025 年 11 月和 AWS 簽的 380 億美元合約，除了 GPU，也寫明可以擴充到數千萬顆 CPU。</td></tr>
+</table>
+<p class="note" style="border-left-color:var(--stub)"><b>CPU 漲價，不代表整條鏈都賺：</b>漲價先進到 CPU 廠的口袋。載板廠要看產能與良率，插槽廠要看新平台換代的速度，組裝廠要看 CPU 是不是客戶自己買、漲的成本轉不轉得出去。</p>
+
+<h2 id="faq">常見誤解</h2>
+<div class="qa"><div class="q">CPU 會取代 GPU 嗎？</div><div class="a">不會，兩個做的事不同。Agent 用得越多，兩個都要買更多。AMD 也說，CPU 的新需求大多是額外增加的，不是從 GPU 預算搬過來。</div></div>
+<div class="qa"><div class="q">我電腦裡的 CPU 也在缺嗎？</div><div class="a">缺的是伺服器 CPU。PC 的需求反而在下滑，Intel 估 2027 年 PC 出貨再減約一成。</div></div>
+<div class="qa"><div class="q">裝了 GPU 的 AI 伺服器，還需要 CPU 嗎？</div><div class="a">需要。GPU 不會自己開機、讀硬碟、連網路，每台 AI 伺服器裡都有 CPU 當管家（上面的位置 ①）。</div></div>
+
+<div style="margin-top:36px;font-size:.82rem;letter-spacing:.08em;font-weight:700;padding:6px 12px;border-left:4px solid var(--stub);background:rgba(0,0,0,.03);color:var(--ink-soft)">近況更新 · 時效性內容</div>
+
+<h2 id="recent">近況更新 <span style="font-size:.7em;color:var(--faint);font-weight:400">· 2026.12.31</span></h2>
+<p class="note" style="border-left-color:var(--stub)"><b>資料來源：</b>Intel、AMD、輝達 2026 年第三季財報與法說，TrendForce 新聞稿，以及經濟日報、數位時代等報導，連結列在本段最後。出貨與市場規模都是各機構的預估。廠商談自家需求時，要留意立場。</p>
+
+<h3 style="font-size:1rem;margin-top:18px">供需：連兩年高成長，缺貨看到 2027 年以後</h3>
+<table class="deftable">
+<tr><td><b>出貨預估</b></td><td>TrendForce：2026 年增 31%，2027 年增 40% 以上。大型本國投顧：2026 年增 41%，2027 年增 34%。哪一年比較快，兩家看法相反；共識是連兩年都成長三成以上。</td></tr>
+<tr><td><b>AI 用途占比</b></td><td>大型本國投顧估，AI 用途占整體伺服器 CPU 的比重，從 2024 年 4.3% 升到 2027 年 28.1%。</td></tr>
+<tr><td><b>缺多久</b></td><td>Intel 預期，整個產業的供給吃緊會貫穿 2027 年、延續到 2028 年；自家產能要到 2027 下半年才會明顯增加。</td></tr>
+<tr><td><b>價格與交期</b></td><td>日經亞洲 3 月報導，Intel 與 AMD 平均漲 10–15%。路透 7 月報導，中國市場部分報價年初以來漲逾四成。交期方面，路透 2 月報導，中國客戶買 Intel 最長等 6 個月，AMD 要 8–10 週。</td></tr>
+<tr><td><b>市場規模</b></td><td>AMD 對 2030 年伺服器 CPU 市場的預估，一年內從 600 億美元（2025.11）上修到 1,200 億（2026.5），再到約 2,200 億（2026.11）。</td></tr>
+<tr><td><b>Arm 比重</b></td><td>TrendForce：2025 年剛過 10%，2026 年估超過 20%，2027 年約 30%，主要靠輝達 Vera 放量。</td></tr>
+</table>
+
+<h3 style="font-size:1rem;margin-top:18px">三家 CPU 廠，三種處境</h3>
+<table class="deftable">
+<tr><td><b>AMD</b></td><td>2026 年第三季伺服器營收比去年同期多一倍以上，主要靠出貨顆數與核心數，漲價貢獻較小；公司預期 2027 年再翻倍。限制在台積電產能。大型本國投顧估，AMD 2027 年出貨市占將首度超越 Intel。</td></tr>
+<tr><td><b>Intel</b></td><td>同一季伺服器平均單價漲 54%（多半是高階產品占比變高），出貨量只多 10%，需求超過能供應的量。PC 又在衰退，第四季展望低於市場預期，財報後股價單日跌近三成。</td></tr>
+<tr><td><b>輝達</b></td><td>除了把 CPU 和 GPU 綁在一起賣，也開始單賣 Vera，預期 2028 會計年度 CPU 營收增加一倍以上。</td></tr>
+</table>
+<p class="note" style="border-left-color:var(--cycle)"><b>這張表的重點：</b>缺貨時，看的是誰拿得到產能。同樣是 CPU 缺貨，AMD 的成長主要來自「賣得多」，Intel 主要來自「賣得貴」，要等新產能開出才能賣得多。</p>
+
+<h3 style="font-size:1rem;margin-top:18px">要小心的反面訊號</h3>
+<ul>
+<li><b>庫存：</b>2026 年 11 月已有部分伺服器零組件傳出庫存調整。法人歸因於長短料（有些料到了、有些沒到，組不成整機），但也要防客戶為了搶貨而重複下單。</li>
+<li><b>企業用得起來嗎：</b>Gartner 訪問 2,002 位科技主管，已部署 Agent 的比例一年內從 17% 升到 37%，但只有 13% 說 AI 已帶來顯著價值。</li>
+<li><b>真正的考驗在 2027 下半年：</b>新產能開出後需求還吃得下，才是結構性成長；吃不下，就只是一次缺貨循環。</li>
+</ul>
+
+<h3 style="font-size:1rem;margin-top:18px">來源連結</h3>
+<ul style="font-size:.88rem">
+<li>Intel：<a href="https://www.sec.gov/Archives/edgar/data/0000050863/000005086326000191/intc-20260926.htm" target="_blank" rel="noopener">2026 年第三季 10-Q</a>、<a href="https://finance.yahoo.com/markets/stocks/articles/intel-intc-q3-2026-earnings-142918068.html" target="_blank" rel="noopener">第三季法說逐字稿</a>、<a href="https://www.cnbc.com/2026/10/31/intel-not-a-buy-after-drop.html" target="_blank" rel="noopener">CNBC 談財報後股價</a>、<a href="https://www.tikr.com/blog/intel-is-up-45-in-2026-but-62-below-its-june-high-time-to-buy-before-januarys-report" target="_blank" rel="noopener">TIKR 談新產能時程</a></li>
+<li>AMD：<a href="https://www.fool.com/earnings/call-transcripts/2026/11/04/amd-amd-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">2026 年第三季法說逐字稿</a>、<a href="https://finance.yahoo.com/quote/AMD/earnings/AMD-Q1-2026-earnings_call-551290.html" target="_blank" rel="noopener">第一季法說逐字稿</a>（市場規模）、<a href="https://mktmusings.substack.com/p/amd-26q1-earnings" target="_blank" rel="noopener">第一季法說摘要</a>（三個位置、配比；轉述）</li>
+<li>輝達：<a href="https://s201.q4cdn.com/141608511/files/content_files/NVDA-3Q27-Earnings-Transcript.pdf" target="_blank" rel="noopener">2027 會計年度第三季法說逐字稿</a>、<a href="https://developer.nvidia.com/blog/nvidia-vera-cpu-sets-a-new-standard-for-agentic-workloads-in-ai-factories/" target="_blank" rel="noopener">Vera CPU 技術說明</a>、<a href="https://www.sec.gov/Archives/edgar/data/0001973239/000197323926000062/exhibit992fye26q431-marx26.htm" target="_blank" rel="noopener">Arm 股東信</a>（256 顆 CPU 的機櫃）</li>
+<li>研究機構：<a href="https://www.trendforce.com/presscenter/news/20261022-13279.html" target="_blank" rel="noopener">TrendForce 2026.10.22</a>、<a href="https://arxiv.org/pdf/2511.00739v2" target="_blank" rel="noopener">喬治亞理工與 Intel 論文</a>、<a href="https://www.tikr.com/blog/ai-coding-agents-spend-very-different-machine-time-on-intel-and-amd-chips-per-semianalysis-thats-bad-news-for-intel" target="_blank" rel="noopener">SemiAnalysis 測試（TIKR 轉述）</a>、<a href="https://www.stanventures.com/news/ai-agent-adoption-doubled-in-a-year-says-gartner-report-7843/" target="_blank" rel="noopener">Gartner 部署率</a>、<a href="https://www.vishalkumarsarvade.com/blog/gartner-cios-ai-value-stopping-rules/" target="_blank" rel="noopener">Gartner 價值調查</a>（後兩則為轉述）</li>
+<li>台灣供應鏈：<a href="https://money.udn.com/money/story/5607/9893219" target="_blank" rel="noopener">經濟日報 2026.11.21</a>（大型本國投顧的預估）、<a href="https://www.bnext.com.tw/article/92717/general-purpose-server-cpu-shortage-taiwan-stocks" target="_blank" rel="noopener">數位時代 2026.10.20</a>（價格與交期）、<a href="https://n.yam.com/Article/20261204490193" target="_blank" rel="noopener">蕃新聞 2026.12.4</a>（台廠一覽）</li>
+<li>買家：<a href="https://openai.com/index/aws-and-openai-partnership/" target="_blank" rel="noopener">OpenAI 與 AWS 合約公告</a></li>
+</ul>
+
+<div class="links-box"><!-- 關聯節點由 assets/kb.js 依 data.js 的 links 自動產生；要新增關聯請改 data.js --></div>
+
+<h2 id="timeline">更新時間軸</h2>
+<div class="timeline">
+<div class="ev"><div class="dt">2026.12.31</div>由「AI 執行基建與 CPU 缺貨」討論歸檔建立此頁：CPU 與 GPU 的分工、三個位置、Agent 接力示意、x86 與 Arm 兩派、上下游供應鏈，以及 2026 年第三季近況。</div>
+</div>
+
+<div class="note" style="margin-top:30px">
+<b>擴充這一頁：</b><b>Intel</b>、<b>AMD</b> 目前還是骨架，這頁的內容已足夠各自寫成公司節點。<b>Arm</b>、<b>嘉澤</b>、<b>信驊</b>、<b>欣興</b> 是下一批候選。想深入某家，說「知識庫歸檔：把 XXX 做成公司節點」即可。
+</div>
+</article></div></div>
+<footer class="site"><div class="wrap">科技供應鏈知識庫 · 個人研究用</div></footer>
+<script src="../assets/data.js"></script>
+<script src="../assets/kb.js"></script>
+</body></html>

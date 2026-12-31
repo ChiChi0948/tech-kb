@@ -23,6 +23,14 @@
 <tr><td>CoWoS</td><td>台積電的先進封裝技術，把 GPU 與 HBM 整合在矽中介層上。</td></tr>
 <tr><td>EUV</td><td>極紫外光刻，做先進製程必備，設備全球僅 ASML 能造。</td></tr>
 <tr><td>SoC</td><td>系統單晶片，把 CPU/GPU/基頻等整合在一顆晶片，手機核心。</td></tr>
+<tr><td>伺服器 CPU</td><td>裝在資料中心機器裡的中央處理器，負責調度與執行。GPU 負責想，CPU 負責做。見 <a href="../parts/server-cpu.html">伺服器 CPU 頁</a>。</td></tr>
+<tr><td>Agent（AI 代理人）</td><td>會自己拆解步驟、使用工具、檢查結果的 AI，不只回答問題，還會動手把事情做完。</td></tr>
+<tr><td>沙箱 (Sandbox)</td><td>給 Agent 跑程式用的隔離環境，出錯也不會影響外面的系統；同時跑的任務越多，需要的 CPU 越多。</td></tr>
+<tr><td>Host CPU／Head node</td><td>和 GPU 裝在同一台伺服器裡的 CPU，負責開機、搬資料、安排 GPU 的工作。</td></tr>
+<tr><td>x86／Arm</td><td>CPU 的兩大指令集，可以想成 CPU 聽得懂的語言。x86 由 Intel、AMD 供應；Arm 採授權，輝達與雲端大廠自研多用它。</td></tr>
+<tr><td>CPU：GPU 配比</td><td>一台伺服器或一個機櫃裡，CPU 與 GPU 的顆數比。傳統約 1:4 到 1:8，Agent 帶動往 1:2、1:1 靠近。</td></tr>
+<tr><td>通用伺服器</td><td>以 CPU 為主的伺服器，跑網站、資料庫與企業系統；相對於裝了 GPU 或 ASIC 的 AI 伺服器。</td></tr>
+<tr><td>BMC</td><td>伺服器主機板上的遠端管理晶片，負責開關機、監看溫度與電源，本身不是 CPU。</td></tr>
 <tr><td>製程節點 (Node)</td><td>如 3nm/5nm，數字越小通常代表電晶體越密、效能功耗越好。</td></tr>
 <tr><td>HDI</td><td>高密度互連板。用雷射微孔與細線路逐次積層，在小面積完成大量連接。見 <a href="../parts/hdi.html">HDI 頁</a>。</td></tr>
 <tr><td>HDI 階數</td><td>逐次積層加微孔互連做了幾輪；寫成 X+N+X（中間 N 層芯板、兩側各積層 X 輪）。與 PCB「層數」是不同概念。</td></tr>

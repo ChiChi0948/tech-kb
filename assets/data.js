@@ -88,6 +88,8 @@ window.KB = {
       brief:"用極紫外光在晶圓上刻出最先進製程電路的光刻技術", key:"設備只有 ASML 能造" },
     { id:"adv-node", layer:"fab",   status:"stub", name:"先進製程",         en:"Advanced Node",    desc:"3nm/5nm 等；決定晶片效能與功耗" },
     { id:"soc", layer:"design",        status:"stub", name:"SoC 系統單晶片",   en:"System on Chip",   desc:"把 CPU/GPU/基頻整合的手機核心" },
+    { id:"server-cpu", layer:"design", status:"done", name:"伺服器 CPU",       en:"Server CPU",       desc:"GPU 負責想、CPU 負責做；Agent 讓 CPU 從配角變成缺貨主角，與 GPU 的配比從 1:8 往 1:1 靠近",
+      brief:"資料中心裡負責調度與執行的處理器：GPU 負責想，CPU 負責把事情做完", key:"設計由 Intel、AMD 與 Arm 陣營（輝達、雲端大廠自研）掌握；出貨卡在先進製程產能、ABF 載板與記憶體，誰拿得到產能誰就賣得多" },
     { id:"battery", layer:"component",    status:"stub", name:"動力電池",         en:"EV Battery",       desc:"電動車成本核心；電芯與材料" },
     { id:"power-semi", layer:"fab", status:"done", name:"功率半導體",       en:"Power Semiconductor", desc:"SiC/GaN；電動車與電源管理。Infineon 領跑，SiC 為最激烈戰場",
       brief:"負責電能開關、整流與電壓轉換的晶片", key:"SiC 是競爭最激烈的戰場；Infineon 領跑" },
@@ -357,6 +359,20 @@ window.KB = {
     ["load-board","probe-card","相關：探針卡 PCB"],
     ["load-board","pcb","相關：同屬 PCB 但設計目的不同"],
     ["load-board","nvidia","客戶"],
+    // 2026.12 伺服器 CPU
+    ["server-cpu","ai-server"],
+    ["server-cpu","datacenter"],
+    ["server-cpu","intel","x86 陣營：Xeon，自家工廠生產"],
+    ["server-cpu","amd","x86 陣營：EPYC，台積電代工"],
+    ["server-cpu","nvidia","Arm 陣營：Grace、Vera"],
+    ["server-cpu","tsmc","代工 AMD 與 Arm 陣營的 CPU"],
+    ["server-cpu","adv-node","高階 CPU 用先進製程"],
+    ["server-cpu","abf","CPU 封裝必備，缺料會卡住出貨"],
+    ["server-cpu","cowos","Vera、Venice 開始採用"],
+    ["server-cpu","dram-nand","CPU 旁的主記憶體（DDR5、LPDDR5X）"],
+    ["server-cpu","semi-testing"],
+    ["server-cpu","mpi","相關：AMD 伺服器 CPU 探針卡"],
+    ["server-cpu","winway","相關：AMD 伺服器 CPU 的 SLT 測試座"],
   ],
 
   /* 追蹤指標：寫在這裡的項目會出現在該節點頁面上，並彙整到首頁「追蹤清單」。
@@ -414,6 +430,10 @@ window.KB = {
                      ["±400VDC／800V HVDC 導入進度", "電源架構升級帶動 ATS 電源測試需求"] ],
     "probe-card":  [ ["主要客戶新世代 GPU / ASIC 量產時點", "每個新世代晶片都要先做新探針卡"] ],
     "test-socket": [ ["主要客戶新世代 GPU / ASIC 量產時點", "新世代換代帶動測試座重新下單"] ],
+    "server-cpu":  [ ["伺服器 CPU 交期與報價", "交期縮短、報價停漲，是缺貨緩解的第一個訊號"],
+                     ["Intel 2027 下半年新產能開出後的接單", "產能變多、需求還吃得下，才是結構性成長；吃不下就只是缺貨循環"],
+                     ["CPU 與 GPU 配比（TrendForce、各大廠機櫃規劃）", "從 1:8 往 1:2、1:1 走，代表 Agent 真的在吃 CPU；停在原地代表故事打折"],
+                     ["伺服器零組件庫存", "2026 年 11 月已有庫存調整，法人說是長短料；若連 CPU 都開始堆庫存，要小心重複下單"] ],
   },
 
   /* 圖解：把截圖放進 images/ 資料夾，在這裡登記一筆，對應節點頁就會自動出現「圖解」區塊。
